@@ -2,7 +2,7 @@
 
 # Vinay Jampana, Senior Software Engineer (AI and Full-Stack)
 
-I build production LLM agents and the products around them: React and Next.js interfaces, NestJS and Python services, and the evals and tracing that keep agents honest.
+I build production LLM systems and the platform around them: agent orchestration, retrieval and ranking, evals and tracing, multi-tenant data and auth. Python, Node.js, React and AWS.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vinay-jampana)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vinayvarma541@gmail.com)
@@ -15,13 +15,15 @@ I build production LLM agents and the products around them: React and Next.js in
 
 ## What I work on
 
-At [Zotok.ai](https://zotok.ai) (Hyderabad, since May 2023) I design and build the order agent and the systems around it on a B2B WhatsApp-commerce platform. Write-ups of the work are on [vinayjampana.dev](https://vinayjampana.dev); customer names and internal details are removed.
+At [Zotok.ai](https://zotok.ai) (Hyderabad, since May 2023) I design and build LLM agents and the platform under them, on a multi-tenant B2B SaaS. Write-ups are on [vinayjampana.dev](https://vinayjampana.dev); customer names and internal details are removed.
 
-- **Order-agent platform.** One large LangGraph agent was split into seven typed steps on a visual canvas, so behaviour can change per customer without any redeploy. [Case study](https://vinayjampana.dev/work/order-agent-platform)
-- **Matching engine.** A matcher that gives more weight to rare words, over about 15,000 production aliases: hit@1 went from 69% to 78% in leave-one-out testing, and from 81% to 95% on real rep messages. [Case study](https://vinayjampana.dev/work/alias-ranker)
-- **Evals in CI.** 6 eval sets and 64 scenarios checked against the correct SKUs, run twice a day, with an alert when the score drops. [Case study](https://vinayjampana.dev/work/order-agent-evals)
-- **WhatsApp workflow for a plant.** Replaced offline pour and dispatch forms with a WhatsApp flow. Since May it has captured over 3,800 pour cards and 1,900 dispatches across 200+ projects. [Case study](https://vinayjampana.dev/work/rmc-dispatch-whatsapp)
-- **Frontend load time.** First load reduced from 15-30 seconds to about 1.5 seconds across an Nx monorepo. [Case study](https://vinayjampana.dev/work/frontend-load-time)
+- **Workflow engine for LLM agents.** Config-driven engine (NestJS, LangGraph): one opaque agent became typed steps with declared outcomes and an error edge. 159 functions and flows across 9 tenants, changed from a visual editor with no code change or redeploy. [Case study](https://vinayjampana.dev/work/agent-workflow-engine) · [Runnable example](https://github.com/vinayjampana/zoflow-pipeline-example)
+- **Retrieval and ranking.** A deterministic ranker over 15,000+ aliases that weights rare tokens: correct first match on real messages rose from 81% to 95%; end-to-end accuracy is 96-98% in daily evals. [Case study](https://vinayjampana.dev/work/alias-ranker)
+- **Vision extraction.** Model chosen by eval: line accuracy from 84% to 93% at 35% lower cost, a fallback model on errors, and a readability check in the same call that catches 93% of unreadable images. [Case study](https://vinayjampana.dev/work/vision-extraction-pipeline)
+- **Evals and monitoring in CI.** Per-tenant eval suites run twice a day against production with a breach rule and alerts, plus synthetic monitoring every 10 minutes. [Case study](https://vinayjampana.dev/work/llm-eval-pipeline)
+- **Multi-agent routing and RAG.** Routing with a guardrail check, per-tenant RAG on OpenSearch behind an LLM gateway (LiteLLM) with per-tenant keys and cost tracking, Langfuse tracing, and human handover that keeps message order.
+- **Multi-tenant backend.** Event-driven workflow service (3,800+ records, 200+ projects), a MySQL database per tenant migrated off Hasura with live parity checks, 38 end-to-end tests, and a gateway-token auth layer. Search 4x faster (875 ms to 228 ms). [Case study](https://vinayjampana.dev/work/event-driven-workflow-service)
+- **Frontend performance.** First load from 15-30 seconds to 1.5 seconds across an Nx monorepo with Module Federation. [Case study](https://vinayjampana.dev/work/frontend-load-time)
 
 ---
 
@@ -30,7 +32,7 @@ At [Zotok.ai](https://zotok.ai) (Hyderabad, since May 2023) I design and build t
 ### vite-plugin-bundle-size-tracker — Published npm Package
 > Tracks and compares Vite bundle sizes across builds — warns before regressions ship
 
-Born from real pain: I was tuning the bundle of a large monorepo at Zotok.ai and needed a way to make sure it never crept back. Built this so any Vite project can enforce bundle budgets without writing custom CI scripts.
+Born from tuning the bundle of a large monorepo: I needed a way to make sure it never crept back. Built this so any Vite project can enforce bundle budgets without writing custom CI scripts.
 
 **What it does:**
 - Tracks bundle size history across N builds
@@ -86,9 +88,10 @@ Tired of manually checking 9 job boards. Built an automated pipeline that scrape
 
 ## Stack
 
-**AI:** LLM agents and tool calling, LangGraph, structured outputs, prompt engineering, LLM evaluation, Langfuse, OpenTelemetry, OCR and vision, OpenSearch kNN retrieval  
-**Backend:** TypeScript, Node.js, NestJS, Python (FastAPI), PostgreSQL, Prisma, Hasura  
-**Frontend:** React 18/19, Next.js, TypeScript, Redux Toolkit, Module Federation, Vite, Nx  
+**AI / LLM:** LLM agents, LangGraph, multi-agent, tool calling, RAG, vector search (OpenSearch kNN), structured outputs, prompt engineering, guardrails, vision LLMs  
+**Evals and observability:** LLM evals, Langfuse, OpenTelemetry, LiteLLM gateway, cost tracking  
+**Backend:** Python (FastAPI), Node.js, TypeScript, NestJS, PostgreSQL, MySQL, Kysely, GraphQL  
+**Frontend:** React, Next.js, TypeScript, Redux Toolkit, Module Federation, Vite, Nx  
 **Cloud:** AWS (ECS, Lambda, S3, Amplify), Docker, GitHub Actions
 
 ---
